@@ -1,0 +1,51 @@
+# Copyright 2026 Wimble Robotics
+# SPDX-License-Identifier: Apache-2.0
+#
+# Every parameter of where_am_i, set to the node's defaults. Copy this file
+# into your robot's bringup package and change the "YOUR ROBOT" section.
+# docs/PARAMETERS.md explains each one, docs/HOW_IT_WORKS.md the search.
+
+where_am_i:
+  ros__parameters:
+    # ---------------------------------------------------------------- YOUR ROBOT
+    scan_topic: /scan                 # best: a lidar that sees walls above furniture
+    map_topic: /map
+    amcl_pose_topic: /amcl_pose
+    odom_topic: /odom
+    map_frame: map
+    base_frame: base_link
+    rooms_file: ''                    # optional room boxes (docs/ROOMS.md)
+    robot_clearance_m: 0.20           # robot radius: no candidates closer to walls
+    # Lidar pose in base_frame, used only if TF cannot provide it.
+    fallback_scan_x_m: 0.0
+    fallback_scan_y_m: 0.0
+    fallback_scan_yaw_rad: 0.0
+
+    # ---------------------------------------------------------------- search
+    period_s: 10.0                    # one whole-map search this often
+    max_turn_rate: 0.05               # rad/s; no periodic search while turning
+    candidate_step_m: 0.15            # coarse candidate grid
+    max_range_m: 10.0                 # ignore beams longer than this
+    max_beams: 240                    # beams used per search
+
+    # ---------------------------------------------------------------- verdicts
+    min_margin: 0.05                  # a rival within this fit -> 'ambiguous'
+    rival_distance_m: 1.0             # a rival must be this far from the best
+    agree_m: 0.3                      # AMCL this close to the guess -> 'agrees'
+    suspect_gain: 0.25                # guess fits this much better -> 'amcl_suspect'
+
+    # ---------------------------------------------------------------- operator questions
+    ask_operator: true
+    ask_after: 2                      # ambiguous checks in a row before asking
+    ask_repeat_s: 600.0               # at most one question this often
+    question_timeout_s: 900.0         # an unanswered question (or a pick) expires
+    pick_hold_m: 0.3                  # a pick holds until the robot moves this far
+
+    # ---------------------------------------------------------------- interfaces
+    recovery_active_topic: /localization/recovery_active
+    pose_topic: /where_am_i/pose
+    status_topic: /where_am_i/status
+    question_topic: /where_am_i/question
+    guess_service: /where_am_i/guess
+    pick_best_service: /where_am_i/pick_best
+    pick_rival_service: /where_am_i/pick_rival
